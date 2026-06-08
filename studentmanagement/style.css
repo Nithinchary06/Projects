@@ -1,0 +1,166 @@
+/* --- Core Color Theme & Variables --- */
+:root {
+  --primary-brand: #1e4620; /* Deep Forest Green for Headers */
+  --accent-bright: #2ec4b6; /* Clean Cyan/Teal for Highlights & Buttons */
+  --nav-bg: #d8f3dc; /* Light Mint Green for Navbar Background */
+  --ticker-bg: #f4f9f4; /* Soft tint for Ticker */
+  --text-dark: #212529;
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- Base Body Settings --- */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: #fafdfb;
+  overflow-x: hidden;
+}
+
+/* --- Interactive Global Navigation --- */
+.navbar-nav .nav-link {
+  color: #333 !important;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 2px;
+  left: 50%;
+  background-color: var(--primary-brand);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 80%;
+}
+
+/* --- Ticker Animation Logic --- */
+.ticker {
+  background-color: var(--ticker-bg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  margin: 0px;
+}
+
+.ticker-content {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker 25s linear infinite;
+}
+
+.ticker-content a {
+  margin-right: 120px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #2d6a4f;
+  transition: var(--transition-smooth);
+}
+
+.ticker-content a:hover {
+  color: var(--accent-bright);
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- Hero Slide Showcase Layout --- */
+.hero-carousel .carousel-item {
+  height: 480px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition:
+    transform 0.6s ease-in-out,
+    opacity 0.6s ease-in-out;
+}
+
+/* Smooth fade overlay over hero slides */
+.hero-carousel .carousel-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 70, 32, 0.9) 0%,
+    rgba(11, 29, 12, 0.7) 100%
+  );
+  z-index: 1;
+}
+
+.hero-carousel .carousel-content-layer {
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease backwards;
+}
+
+/* --- Card Lift Physics & Interaction Transitions --- */
+.card {
+  border: none !important;
+  border-radius: 16px !important;
+  transition: var(--transition-smooth) !important;
+  background: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(30, 70, 32, 0.15) !important;
+}
+
+.card-img-top {
+  border-top-left-radius: 16px !important;
+  border-top-right-radius: 16px !important;
+  transition: var(--transition-smooth);
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+.custom-container {
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Smooth Entrance Keyframe Sequences --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accordion Custom Styling */
+.accordion-item {
+  border: none !important;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--nav-bg) !important;
+  color: var(--primary-brand) !important;
+  font-weight: 600;
+}

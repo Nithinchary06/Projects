@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-3">
+      <a href="index.html" class="btn btn-secondary btn-sm"
+        >← Back to Portal Home</a
+      >
+    </div>
+
+    <div
+      class="container my-5 shadow-lg p-4 rounded-5 bg-white custom-container"
+      style="max-width: 850px"
+    >
+      <h1 class="text-center mb-4 fw-bold text-dark">Student Registration</h1>
+
+      <form class="row g-3 needs-validation" novalidate>
+        <div class="col-md-6">
+          <label for="firstname" class="form-label">First Name</label>
+          <input
+            type="text"
+            name="firstname"
+            class="form-control"
+            id="firstname"
+            placeholder="Peter"
+            required
+          />
+          <div class="invalid-feedback">First name is mandatory.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="lastname" class="form-label">Last Name</label>
+          <input
+            type="text"
+            name="lastname"
+            class="form-control"
+            id="lastname"
+            placeholder="Parker"
+            required
+          />
+          <div class="invalid-feedback">Last name is mandatory.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="rollnumber" class="form-label">Roll Number</label>
+          <input
+            type="text"
+            class="form-control"
+            id="rollnumber"
+            placeholder="23B81AXXXX"
+            required
+          />
+          <div class="invalid-feedback">
+            Please provide a valid asset identifier roll number.
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="mobile" class="form-label">Mobile Number</label>
+          <input
+            type="text"
+            class="form-control"
+            id="mobile"
+            placeholder="XXXXXXXXXX"
+            pattern="[0-9]{10}"
+            required
+          />
+          <div class="invalid-feedback">Must be exactly 10 digits.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="inputEmail4" class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="inputEmail4"
+            placeholder="example@gmail.com"
+            required
+          />
+          <div class="invalid-feedback">
+            Please state a formal valid email structure.
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="inputPassword4" class="form-label">Password Block</label>
+          <div class="position-relative">
+            <input
+              type="password"
+              class="form-control pe-5"
+              id="inputPassword4"
+              placeholder="********"
+              required
+            />
+            <i
+              class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-3"
+              id="eyeIcon"
+              style="cursor: pointer"
+              onclick="togglePassword()"
+            ></i>
+            <div class="invalid-feedback">A password record is required.</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="genderSelect" class="form-label">Gender</label>
+          <select id="genderSelect" class="form-select" required>
+            <option value="" selected disabled>Choose...</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="branchSelect" class="form-label">Branch Track</label>
+          <select id="branchSelect" class="form-select" required>
+            <option value="" selected disabled>Select Specialized Field</option>
+            <option>CSE</option>
+            <option>CSE (AI & ML)</option>
+            <option>CSE (DS)</option>
+            <option>ECE</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="dob" class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" id="dob" required />
+        </div>
+        <div class="col-12">
+          <label for="uploadPhoto" class="form-label"
+            >Upload Profile Photo</label
+          >
+          <input type="file" class="form-control" id="uploadPhoto" required />
+        </div>
+        <div class="col-12">
+          <label for="inputAddress" class="form-label"
+            >Primary Address Line 1</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="inputAddress"
+            placeholder="1234 Main St"
+            required
+          />
+        </div>
+        <div class="col-12">
+          <label for="inputAddress2" class="form-label"
+            >Secondary Address Line 2</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="inputAddress2"
+            placeholder="Apartment, studio, or floor"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="inputCity" class="form-label">City</label>
+          <input type="text" class="form-control" id="inputCity" required />
+        </div>
+        <div class="col-md-4">
+          <label for="inputState" class="form-label">State</label>
+          <select id="inputState" class="form-select" required>
+            <option value="" selected disabled>Select State</option>
+            <option>Telangana</option>
+            <option>Andhra Pradesh</option>
+            <option>Karnataka</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label for="inputZip" class="form-label">Zip Code</label>
+          <input type="text" class="form-control" id="inputZip" required />
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="gridCheck"
+              required
+            />
+            <label class="form-check-label" for="gridCheck"
+              >I agree to the terms & conditions system mandates.</label
+            >
+          </div>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary px-5 py-2 fw-semibold">
+            Submit Registration
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // Bootstrap 5 input runtime form loop validation logic
+      ;(function () {
+        "use strict"
+        var forms = document.querySelectorAll(".needs-validation")
+        Array.prototype.slice.call(forms).forEach(function (form) {
+          form.addEventListener(
+            "submit",
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              }
+              form.classList.add("was-validated")
+            },
+            false,
+          )
+        })
+      })()
+
+      // Toggle Password Script Functionality
+      function togglePassword() {
+        const passwordInput = document.getElementById("inputPassword4")
+        const eyeIcon = document.getElementById("eyeIcon")
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text"
+          eyeIcon.classList.remove("bi-eye")
+          eyeIcon.classList.add("bi-eye-slash")
+        } else {
+          passwordInput.type = "password"
+          eyeIcon.classList.remove("bi-eye-slash")
+          eyeIcon.classList.add("bi-eye")
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

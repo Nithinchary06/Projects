@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Put this in the <head> of index.html -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link href="style.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Student Management System</title>
+  </head>
+  <body>
+    <header>
+      <h1
+        style="
+          text-align: center;
+          background-color: var(--primary-brand);
+          color: #ffffff;
+          margin: 0px;
+          padding: 15px 0;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          font-size: 2.25rem;
+        "
+      >
+        Student Management System
+      </h1>
+
+      <div class="ticker">
+        <div class="ticker-content">
+          <a href="#">Admissions Open 2026</a>
+          <a href="#">Placement Statistics</a>
+          <a href="#">Academic Calendar</a>
+          <a href="#">Semester Results</a>
+        </div>
+      </div>
+
+      <nav
+        class="navbar navbar-expand-lg py-3 shadow-sm"
+        style="background-color: var(--nav-bg)"
+      >
+        <div class="container-fluid">
+          <a class="navbar-brand ms-2" href="#">
+            <img
+              src="logo.webp"
+              alt="logo"
+              height="60px"
+              style="transition: transform 0.3s"
+              onmouseover="this.style.transform = 'scale(1.05)'"
+              onmouseout="this.style.transform = 'scale(1)'"
+            />
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold ms-3">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about-section">About</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  >Courses</a
+                >
+                <ul class="dropdown-menu shadow border-0 mt-2">
+                  <li><a class="dropdown-item py-2" href="#">CSE</a></li>
+                  <li>
+                    <a class="dropdown-item py-2" href="#">CSE(AI & ML)</a>
+                  </li>
+                  <li><a class="dropdown-item py-2" href="#">CSE(DS)</a></li>
+                  <li><a class="dropdown-item py-2" href="#">CSE(CS)</a></li>
+                  <li><a class="dropdown-item py-2" href="#">ECE</a></li>
+                  <li><a class="dropdown-item py-2" href="#">CIVIL</a></li>
+                  <li><a class="dropdown-item py-2" href="#">MECH</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item py-2 fw-bold text-success" href="#"
+                      >Other Courses</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link text-muted"
+                  href="#"
+                  style="pointer-events: none; opacity: 0.6"
+                  >Placements</a
+                >
+              </li>
+            </ul>
+            <div class="d-flex gap-2 me-2">
+              <form class="d-flex" role="search">
+                <input
+                  class="form-control me-2 border-secondary-subtle"
+                  type="search"
+                  placeholder="Search Portal..."
+                  aria-label="Search"
+                />
+                <button class="btn btn-outline-dark px-3" type="submit">
+                  Search
+                </button>
+              </form>
+              <button
+                class="btn btn-success px-4 fw-semibold"
+                style="
+                  background-color: var(--primary-brand);
+                  border-color: var(--primary-brand);
+                "
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+              >
+                Login
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-carousel shadow-sm">
+        <div
+          id="heroCarousel"
+          class="carousel slide carousel-fade"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="0"
+              class="active"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="1"
+            ></button>
+          </div>
+          <div class="carousel-inner text-white text-center">
+            <div class="carousel-item active position-relative">
+              <div
+                class="position-absolute top-50 start-50 translate-middle w-75 carousel-content-layer"
+              >
+                <h2 class="display-4 fw-bold mb-3">
+                  Welcome to CVR COLLEGE OF ENGINEERING
+                </h2>
+                <p class="lead mb-4 mx-auto" style="max-width: 700px">
+                  In pursuit of Excellence. Shaping and building the next
+                  generation of global technical leaders.
+                </p>
+                <a
+                  href="register.html"
+                  class="btn btn-light btn-lg px-4 py-2 fw-bold text-success shadow-sm"
+                  >Register Now</a
+                >
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+              <div
+                class="position-absolute top-50 start-50 translate-middle w-75 carousel-content-layer"
+              >
+                <h2 class="display-4 fw-bold mb-3">
+                  State-of-the-Art Engineering Ecosystem
+                </h2>
+                <p class="lead mb-4 mx-auto" style="max-width: 700px">
+                  Empowering students with industry-aligned infrastructure,
+                  record placements, and premium facilities.
+                </p>
+                <a
+                  href="#about-section"
+                  class="btn btn-outline-light btn-lg px-4 py-2 fw-semibold"
+                  >Learn More</a
+                >
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="about-section"
+        class="container my-5 py-4 text-center animated-fade"
+      >
+        <h2 class="fw-bold mb-3" style="color: var(--primary-brand)">
+          Welcome to CVR COLLEGE OF ENGINEERING
+        </h2>
+        <div
+          class="mx-auto bg-success mb-4"
+          style="width: 60px; height: 3px; border-radius: 2px"
+        ></div>
+        <p
+          class="text-secondary lead mx-auto"
+          style="max-width: 850px; font-size: 1.05rem; line-height: 1.75"
+        >
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quae dolores
+          aut, aliquam ea rem sint numquam omnis saepe assumenda quibusdam
+          perspiciatis tempore fugiat? Dicta tempore modi accusamus aut saepe
+          nulla, eos non iure et, cupiditate aliquam odit? Nobis ipsam, aut
+          nihil et excepturi distinctio sed accusamus earum porro, voluptatem
+          aspernatur?
+        </p>
+      </section>
+
+      <section class="container my-5 pb-4">
+        <div class="row g-4 justify-content-center">
+          <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+            <div
+              class="card shadow-sm border-0"
+              style="width: 20rem; overflow: hidden"
+            >
+              <img
+                src="registration.png"
+                class="card-img-top"
+                alt="Registration"
+                height="200px"
+                style="object-fit: cover"
+              />
+              <div class="card-body d-flex flex-column p-4">
+                <h5 class="card-title fw-bold">Student Registration</h5>
+                <p
+                  class="card-text text-muted flex-grow-1"
+                  style="font-size: 0.925rem"
+                >
+                  Some quick example text to build on the card title and make up
+                  the bulk of the card's content.
+                </p>
+                <a
+                  href="register.html"
+                  class="btn btn-success mt-auto py-2 fw-semibold w-100"
+                  style="background-color: var(--primary-brand); border: none"
+                  >Register</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+            <div
+              class="card shadow-sm border-0"
+              style="width: 20rem; overflow: hidden"
+            >
+              <img
+                src="attendence.png"
+                class="card-img-top"
+                alt="Attendance"
+                height="200px"
+                style="object-fit: cover"
+              />
+              <div class="card-body d-flex flex-column p-4">
+                <h5 class="card-title fw-bold">Attendance</h5>
+                <p
+                  class="card-text text-muted flex-grow-1"
+                  style="font-size: 0.925rem"
+                >
+                  Some quick example text to build on the card title and make up
+                  the bulk of the card's content.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-success mt-auto py-2 fw-semibold w-100"
+                  style="background-color: var(--primary-brand); border: none"
+                  >Attendance Report</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+            <div
+              class="card shadow-sm border-0"
+              style="width: 20rem; overflow: hidden"
+            >
+              <img
+                src="results.png"
+                class="card-img-top"
+                alt="Results"
+                height="200px"
+                style="object-fit: cover"
+              />
+              <div class="card-body d-flex flex-column p-4">
+                <h5 class="card-title fw-bold">Exam Results</h5>
+                <p
+                  class="card-text text-muted flex-grow-1"
+                  style="font-size: 0.925rem"
+                >
+                  Some quick example text to build on the card title and make up
+                  the bulk of the card's content.
+                </p>
+                <a
+                  href="#"
+                  class="btn btn-success mt-auto py-2 fw-semibold w-100"
+                  style="background-color: var(--primary-brand); border: none"
+                  >Results</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container my-5 py-4 bg-light rounded-4 border">
+        <h3
+          class="text-center mb-4 fw-bold"
+          style="color: var(--primary-brand)"
+        >
+          Campus Information Desk
+        </h3>
+        <div
+          class="accordion"
+          id="faqAccordion"
+          style="max-width: 800px; margin: 0 auto"
+        >
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOne"
+              >
+                How do I log in to my Student Dashboard?
+              </button>
+            </h2>
+            <div
+              id="collapseOne"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body text-secondary">
+                Click the "Login" button on the upper-right corner of the top
+                navigation bar. Enter your assigned internal communication
+                institutional email to access logs.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo"
+              >
+                When are semester results uploaded?
+              </button>
+            </h2>
+            <div
+              id="collapseTwo"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body text-secondary">
+                Results processing metrics are published to the student matrix
+                exactly 14 working days after the completion of terminal
+                evaluations.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 p-3 shadow border-0">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold fs-4">Portal Authorization</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label class="form-label fw-semibold"
+                  >System Email Address</label
+                >
+                <input
+                  type="email"
+                  class="form-control py-2"
+                  placeholder="username@cvr.ac.in"
+                  required
+                />
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Password Key</label>
+                <input
+                  type="password"
+                  class="form-control py-2"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-success w-100 py-2 rounded-3 fw-semibold"
+                style="background-color: var(--primary-brand); border: none"
+              >
+                Log In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-light pt-5 pb-3">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-4 mb-3 mb-md-0">
+            <h5 class="text-white fw-bold mb-2">CVR COLLEGE OF ENGINEERING</h5>
+            <p class="text-secondary small mb-0">
+              Building technical excellence that matters.
+            </p>
+          </div>
+          <div class="col-md-4 mb-3 mb-md-0 text-md-center">
+            <div
+              class="d-flex gap-3 justify-content-start justify-content-md-center"
+            >
+              <a
+                href="#"
+                class="btn btn-outline-secondary rounded-circle text-white-50 p-0 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px"
+                >F</a
+              >
+              <a
+                href="#"
+                class="btn btn-outline-secondary rounded-circle text-white-50 p-0 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px"
+                >X</a
+              >
+              <a
+                href="#"
+                class="btn btn-outline-secondary rounded-circle text-white-50 p-0 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px"
+                >I</a
+              >
+              <a
+                href="#"
+                class="btn btn-outline-secondary rounded-circle text-white-50 p-0 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px"
+                >L</a
+              >
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <div
+              class="d-flex gap-3 justify-content-start justify-content-md-end"
+            >
+              <a
+                href="#"
+                class="text-secondary text-decoration-none small hover-link"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-secondary text-decoration-none small hover-link"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-secondary text-decoration-none small hover-link"
+                >Contact</a
+              >
+            </div>
+          </div>
+        </div>
+        <hr class="border-secondary mt-4 mb-3" />
+        <p class="text-center text-secondary small mb-0">
+          &copy; 2026 CVR Portal System. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
